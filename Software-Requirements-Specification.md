@@ -113,3 +113,148 @@ To recognize the user’s face, Facilitator receives user’s image url and pers
     <td>Authentication receives training results successfully.</td>
 </tr>
 </table>
+
+#### Use case 2: Receive URLs
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator receives user's image URLs from Authentication.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Authentication<br>
+        Facilitator
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>Authentication sends the URLs successfully.</td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Authentication sends 5 image URLs with JSON format to Facilitator.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>N/A</td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>N/A</td>
+</tr>
+</table>
+
+#### Use case 3: Request Face Training
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator requests the servers to create a person, add the user's images, and train this person.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Facilitator<br>
+        Servers
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>
+        1. The servers are available for training.<br>
+        2. The servers can detect the images successfully.
+    </td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator checks servers' status.<br>
+        2. Facilitator sends training request using JSON format to server.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>
+        1a. Server returns unavailable status.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 1a.1 Facilitator returns server unavailable to Authentication.<br>
+        2a. Some user's images are unavailable.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 2a.2 Facilitator returns which image can't be detected to Authentication and requests to send again.
+    </td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>The servers train the person successfully.</td>
+</tr>
+</table>
+
+#### Use case 4: Receive Training Result
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator receives the training results (person ID) from servers.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Facilitator<br>
+        Servers
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>The servers have trained the person successfully.</td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. The servers send person ID to Facilitator.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>N/A</td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>N/A</td>
+</tr>
+</table>
+
+#### Use case 5: Return Training Results
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator returns the training result to Authentication.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Authentication<br>
+        Facilitator
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>The servers have been trained successfully.</td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator sends the training result (person ID) to Authentication with JSON format.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>N/A</td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>N/A</td>
+</tr>
+</table>
