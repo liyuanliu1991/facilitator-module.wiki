@@ -28,4 +28,33 @@ To recognize the user’s face, Facilitator receives user’s image url and pers
 
 #### Train the server
 
-![Server training diagram.](http://i.imgur.com/n8p8k00.png)
+![Context diagram for facial recognition training.](http://i.imgur.com/n8p8k00.png)
+
+1. Authentication sends user’s image urls to train the server
+2. Facilitator checks three servers’ status
+3. Facilitator sends request to create a person and train it.
+4. Servers return training results (person id) to Facilitator.
+5. Facilitator returns training results to Authentication.
+
+#### Image recognition
+
+1. Authentication requests and send image url for recognition
+2. Facilitator checks three servers’ status
+3. Facilitator requests (image url and person id) to the server.
+4. Each server responses the recognition result to facilitator
+5. Facilitator selects the best result.
+6. Facilitator send the best recognition result to Authentication.
+
+### Requirements Statement
+
+| Req.<br>No. | Requirement                               | Actors                        | Use<br>Case(s) |
+|:-----------:|-------------------------------------------|:-----------------------------:|---------------:|
+| 1           | Facilitator receives training URLs.       | Authentication<br>Facilitator | #2             |
+| 2           | Facilitator requests face training.       | Facilitator<br>Server         | #3             |
+| 3           | Facilitator receives training results.    | Facilitator<br>Server         | #4             |
+| 4           | Facilitator returns training result.      | Authentication<br>Facilitator | #5             |
+| 5           | Facilitator receives recognition request. | Authentication<br>Facilitator | #7             |
+| 6           | Facilitator requests face recognition.    | Facilitator<br>Server         | #8             |
+| 7           | Facilitator receives recognition results from servers. | Facilitator<br>Server | #9 |
+| 8 | Facilitator selects the best result and return to Authentication. | Authentication<br>Facilitator | #10 |
+| 9           | Facilitator checks the servers' status.   | Facilitator<br>Server         | #11            |
