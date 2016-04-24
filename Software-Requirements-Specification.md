@@ -38,6 +38,8 @@ To recognize the user’s face, Facilitator receives user’s image url and pers
 
 #### Image recognition
 
+![Context diagram for image recognition.](http://i.imgur.com/vWi1tsD.png)
+
 1. Authentication requests and send image url for recognition
 2. Facilitator checks three servers’ status
 3. Facilitator requests (image url and person id) to the server.
@@ -58,3 +60,56 @@ To recognize the user’s face, Facilitator receives user’s image url and pers
 | 7           | Facilitator receives recognition results from servers. | Facilitator<br>Server | #9 |
 | 8 | Facilitator selects the best result and return to Authentication. | Authentication<br>Facilitator | #10 |
 | 9           | Facilitator checks the servers' status.   | Facilitator<br>Server         | #11            |
+
+### Use Case Diagram
+![Use case diagram.](http://i.imgur.com/ptWvKEU.png)
+
+### Use Case Description
+
+#### Use case 1: Train Server
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator receives images' URL of each user and sends these URLs to servers to create a person and train it. Facilitator gets person ID from servers and returns it to Authentication.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Authentication<br>
+        Facilitator<br>
+        Servers
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>
+        1. The servers are available for training.<br>
+        2. User's image can be detected.
+    </td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator receives user's image URLs from Authentication.<br>
+        2. Facilitator checks available server status.<br>
+        3. Facilitator sends training request using JSON object to server.<br>
+        4. Facilitator receives the training results from servers.<br>
+        5. Facilitator checks if the training results are legal or not.<br>
+        6. Facilitator returns the training results to Authentication.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>
+        2a. Server returns unavailable status.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 2a.1 Facilitator returns server unavailable to Authentication.<br>
+        3a. Some user's images are unavailable.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 3a.1 Facilitator returns which image can't be detected to Authentication and requests to send again.
+    </td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>Authentication receives training results successfully.</td>
+</tr>
+</table>
