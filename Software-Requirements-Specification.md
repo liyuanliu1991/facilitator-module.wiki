@@ -258,3 +258,204 @@ To recognize the user’s face, Facilitator receives user’s image url and pers
     <td>N/A</td>
 </tr>
 </table>
+
+#### Use case 6: Image Recognition
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator receives user's image URLs and person ID (get after training) from Authentication then send them to servers to create a person and train it. According to the person ID and image, server decide whether the face belongs to the same person or not. The server returns true/false and confidence to Facilitator. Facilitator selects the best result from servers and returns it to Authentication.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Authentication<br>
+        Facilitator<br>
+        Servers
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>
+        1. The servers are available.<br>
+        2. The person has been created in server.<br>
+        3. The image can be detected successfully.
+    </td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator receives user's image and person ID from with JSON format Authentication.<br>
+        2. Facilitator checks the servers' status.<br>
+        3. Facilitator sends recognition request using JSON object to servers.<br>
+        4. Facilitator receives the recognition results from servers.<br>
+        5. Facilitator selects the best result from servers.<br>
+        6. Facilitator returns the best result (true/false) to Authentication.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>
+        2a. Server returns unavailable status.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 2a.1 Facilitator returns server unavailable to Authentication.<br>
+        3a. Some user's images are unavailable.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 3a.1 Facilitator returns which image can't be detected to Authentication and requests to send again.
+        3b. The person doesn't exist in server.
+        &nbsp;&nbsp;&nbsp;&nbsp; 3b.1 Facilitator returns the person doesn't exist in server.
+    </td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>Authentication receives recognition results successfully.</td>
+</tr>
+</table>
+
+#### Use case 7: Receive Recognition URL
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator receives user's image URL and person ID from Authentication.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Authentication<br>
+        Facilitator
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>Authentication sends the URL successfully.</td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Authentication sends user's image URL with JSON format to Facilitator.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>N/A</td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>N/A</td>
+</tr>
+</table>
+
+#### Use case 8: Request Face Recognition
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator sends recognition request to servers.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Facilitator<br>
+        Servers
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>
+        1. The servers are available.<br>
+        2. The person has been created in server.<br>
+        3. The image can be detected successfully.
+    </td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator checks servers' status.<br>
+        2. Facilitator sends recognition request using JSON format to servers.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>
+        1a. Server returns unavailable status.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 1a.1 Facilitator returns server unavailable to Authentication.<br>
+        2a. Some user's images are unavailable.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; 2a.1 Facilitator returns which image can't be detected to Authentication and requests to send again.
+        2b. The person doesn't exist in server.
+        &nbsp;&nbsp;&nbsp;&nbsp; 2b.1 Facilitator returns the person doesn't exist in server.
+    </td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>All three return the recognition results successfully.</td>
+</tr>
+</table>
+
+#### Use case 9: Receive Recognition Results
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator receives the recognition results (true/false, confidence) from servers.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Facilitator<br>
+        Servers
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>User's image URLs and person ID have been sent to available servers.</td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator receives the recognition result from each server.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>N/A</td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>N/A</td>
+</tr>
+</table>
+
+#### Use case 10: Select and Return the Best Result
+
+<table>
+<tr>
+    <td>Brief description</td>
+    <td>Facilitator analyzes and selects the best recognition result which was returned from servers. Facilitator returns the best result (true/false) to Authentication.</td>
+</tr>
+<tr>
+    <td>Actors</td>
+    <td>
+        Authentication<br>
+        Facilitator
+    </td>
+</tr>
+<tr>
+    <td>Preconditions</td>
+    <td>The servers return the recognition results to Facilitator.</td>
+</tr>
+<tr>
+    <td>Main flow</td>
+    <td>
+        1. Facilitator analyzes the results from servers.<br>
+        2. Facilitator selects the best result of each user.<br>
+        3. Facilitator returns the best result to Authentication.
+    </td>
+</tr>
+<tr>
+    <td>Alternative flow</td>
+    <td>N/A</td>
+</tr>
+<tr>
+    <td>Post-conditions</td>
+    <td>N/A</td>
+</tr>
+</table>
