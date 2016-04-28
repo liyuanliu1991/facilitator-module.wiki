@@ -2,13 +2,13 @@
 
 ## Table of Contents
 
-1. [Overview](#module-architecture)
+1. [Overview](#overview)
 2. [Components](#components)
- 1. [Request Manager](#Request-Manager)
-  1. [Description](#Description)
-  2. [Responsibilities](#Responsibilities)
- 1. [Facial Recognition Service Manager](#Facial-Recognition-Service-Manager)
-  1. [Description](#Description)
+ 1. [Request Manager](#request-manager)
+  1. [Description](#description)
+  2. [Responsibilities](#responsibilities)
+ 1. [Facial Recognition Service Manager](#facial-recognition-service-manager)
+  1. [Description](#description)
 
 ## Overview
 
