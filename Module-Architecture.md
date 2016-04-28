@@ -8,7 +8,7 @@
   1. [Description](#description)
   2. [Responsibilities](#responsibilities)
  1. [Facial Recognition Service Manager](#facial-recognition-service-manager)
-  1. [Description](#facial-recognition-service-manager#description)
+  1. [Description](#facial-recognition-service-manager/description)
 
 ## Overview
 
