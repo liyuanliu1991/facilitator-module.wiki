@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-1. [Overview](#Overview)
+1. [Overview](#Module-Architecture)
 2. [Components](#Components)
  1. [Request Manager](#Request-Manager)
   1. [Description](#Description)
