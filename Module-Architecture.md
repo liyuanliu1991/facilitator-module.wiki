@@ -33,9 +33,7 @@ The Request Manager will be responsible for unpacking incoming JSON messages and
 
 #### Description
 
-The FRSM is responsible for keeping a pool of Facial Recognition Service Handlers, polling them, and computing their responses in aggregate to produce an overall result. The FRSM can be invoked to train or to verify.
-
-Upon invoking training, the FRSM trains *all* the facial recognition services available to it. F
+The FRSM is responsible for keeping a pool of Facial Recognition Service Handlers, polling them, and computing their responses in aggregate to produce an overall result. The FRSM coordinates the training and verification procedures across multiple varied facial recognition services.
 
 #### Responsibilities
 
@@ -68,4 +66,31 @@ Because different services will tend to yield different confidence values given 
 
 The simplest way to determine a match is if the overall confidence exceeds a certain threshold or *cutoff*. Succinctly, there is a match if Confidence >= Cutoff. Because confidence values from different services may have varying significance, it may not be appropriate to compare them all to the same cutoff. Consequently, a cutoff for each service should be determined. This may be in the service's documentation or it might require experimentation. The overall cutoff can be produced by calculating the mean of the individual cutoffs of the services that responded. (Again, unresponsive services should not be considered.)
 
-Thusly, there is a match if and only if the Overall Confidence >= Overall Confidence Cutoff.
+Thus, there is a match if and only if the Overall Confidence >= Overall Confidence Cutoff.
+
+### Facial Recognition Service Handler
+
+#### Description
+
+The Facial Recognition Service Handlers, or just *Handlers* for short, provide a standard interface through which the FRSM can interact with varied service APIs and the services can likewise pass results to the FRSM. They must all behave consistently with respect to each other.
+
+In practice, Handlers will likely inherit from an abstract base class, thus ensuring consistency.
+
+#### Responsibilities
+
+1. Any one handler will Facilitate communication with exactly one facial recognition service.
+2. Handlers will have an adjustable network timeout length (possibly taken during construction) that will determine how long to wait for responses from their respective services.
+3. Handlers will make available a training function.
+ 1. The training function will always take a person ID as an argument.
+ 2. The function will take a variable length list of photos as an argument.
+ 3. The Handler will compose this information such that it can be used to issue a request to the facial recognition service, either through a web API or an SDK.
+ 4. When a response is received, the function will return a boolean indicating whether or not the service is trained for the person.
+ 5. If the service does not respond, the function will return a status of untrained and a metric indicating that the service did not respond.
+1. Handlers will make available a verify function.
+ 1. The verify function will always take a person ID as an argument.
+ 2. The verify function will always take exactly one photo as an argument.
+ 3. The Handler will compose this information such that it can be used to issue a request to the facial recognition service, either through a web API or an SDK.
+ 4. When a response is received, the function will return a confidence value and a person ID. In the case that the service does not issue a person ID at this time, the function will return the person ID that was given as an argument to the function unchanged.
+ 5. If the service does not respond, the function will return a confidence value of 0 and a metric indicating that the service did not respond.
+1. Handlers will make available a getter that returns the name of the facial recognition service. This will also be used as the ID for the facial recognition service.
+2. Handlers will make available a getter that returns the cutoff chosen for its respective facial recognition service as a floating point number between 0 and 1, inclusive.
