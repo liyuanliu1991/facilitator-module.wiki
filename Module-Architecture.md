@@ -5,10 +5,8 @@
 1. [Overview](#overview)
 2. [Components](#components)
  1. [Request Manager](#request-manager)
-  1. [Description](#description)
-  2. [Responsibilities](#responsibilities)
- 1. [Facial Recognition Service Manager](#facial-recognition-service-manager)
-  1. [Description](#facial-recognition-service-manager/description)
+ 2. [Facial Recognition Service Manager](#facial-recognition-service-manager)
+ 3. [Facial Recognition Service Handler](#facial-recognition-service-handler)
 
 ## Overview
 
