@@ -1,5 +1,15 @@
 # Module Architecture
 
+## Table of Contents
+
+1. [Overview](#Overview)
+2. [Components](#Components)
+ 1. [Request Manager](#Request-Manager)
+  1. [Description](#Description)
+  2. [Responsibilities](#Responsibilities)
+ 1. [Facial Recognition Service Manager](#Facial-Recognition-Service-Manager)
+  1. [Description](#Description)
+
 ## Overview
 
 ![Facilitator module architecture.](http://i.imgur.com/zOUCErE.png)
