@@ -14,9 +14,33 @@ This is unlikely to be an issue for iteration 1, where we are intending to suppo
 
 An HTTP status code is specified to accompany the image errors generated if a facial recognition service rejects an image. However, while there can be multiple different image-related errors in a `/train` response, there can be only one HTTP code in the response header. It is unclear if these HTTP codes are meant to be produced for training (where multiple image errors can be returned) or, if so, which HTTP code should be used.
 
-This may be an excessively expansive use of HTTP status codes, which are nominally meant to bear information relating to the state of the connection between server and client. Using it for this purpose may be in error and indeed at least one code used conflicts with a preexisting standard HTTP code.
+This may be an overly expansive use of HTTP status codes, which are nominally meant to bear information relating to the state of the HTTP transaction between server and client. Using it for this purpose may be in error and indeed at least one code used conflicts with a preexisting standard HTTP code.
 
 Our suggestion is to not use HTTP status codes for this purpose and to instead rely exclusively on what is presently called "appCode" for conveying image-related errors.
+
+### HTTP status code of 452 ("Bad Tag") for incorrectly formatted JSON
+
+The novel HTTP status code 452 is unnecessary. This eventuality is already covered by code 400 Bad Request.
+
+### Lack of general status code in response; too many different types of status code
+
+For `/train`, there is no provision for a general status code in the response beyond the HTTP code in the header (that, as noted, isn't suitable for some application-specific purposes). There is one for `/verify` in the form of `VerifyError`, permitting responding with an array of error codes and corresponding English messages. There is also an `appCode` that accompanies `ImageResult`.
+
+It is our recommendation that a status code be included in the response definition for `/train` so that the Facilitator can communicate exceptional error conditions or other information.
+
+Further, we recommend that the different names for these status code fields (`appCode`, `VerifyError`) converge to just one field, perhaps simply `StatusCode`. The field will always present as a variable-length array of such codes so that multiple applicable codes can be included, if necessary. As it is with our model HTTP codes, the meaning of the codes will be known from their definitions so the `message` field can either be omitted as redundant or left as a field for customized addition information about the source of the code it accompanies.
+
+This will simplify the specification definition as well as processing and enumeration in the implementations that use them.
+
+### Additional status codes (re: `appCode`, `VerifyError`) requested
+
+Status codes in addition to the existing ones may be valuable. We leave the code values to be decided by the various teams because we recognize that the Exception Dictionary for the Facilitator specification may not be complete and there may be other codes in use for other components in the system.
+
+**Conditions**
+- All facial recognition service(s) are unavailable or unresponsive.
+- A `/verify` request was sent but could not be processed because the user has not yet been trained.
+- A `/verify` request was sent and was processed successfully but the user is trained on some but not all facial recognition services. (They are now available for training.)
+- A `/train` request was sent and was processed successfully but some facial recognition services were unavailable for training. (They may be available later.)
 
 ### Image-related error messages in responses
 
