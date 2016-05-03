@@ -28,7 +28,7 @@ For `/train`, there is no provision for a general status code in the response be
 
 It is our recommendation that a status code be included in the response definition for `/train` so that the Facilitator can communicate exceptional error conditions or other information.
 
-Further, we recommend that the different names for these status code fields (`appCode`, `VerifyError`) converge to just one field, perhaps simply `StatusCode`. The field will always present as a variable-length array of such codes so that multiple applicable codes can be included, if necessary. As it is with our model HTTP codes, the meaning of the codes will be known from their definitions so the `message` field can either be omitted as redundant or left as a field for customized addition information about the source of the code it accompanies.
+Further, we recommend that the different names for these status code fields (`appCode`, `VerifyError`) converge under just one name, perhaps simply `StatusCode`, that can accompany an `ImageResult` or a response for either `/train` or `/verify`. The field will always present as a variable-length array of such codes so that multiple applicable codes can be included, if necessary. As it is with our model HTTP codes, the meaning of the codes will be known from their definitions in the specification so the `message` field can either be omitted as redundant or left as a field for customized additional information about the source of the code it accompanies.
 
 This will simplify the specification definition as well as processing and enumeration in the implementations that use them.
 
