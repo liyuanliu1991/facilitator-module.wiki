@@ -10,6 +10,12 @@ This is unlikely to be an issue for iteration 1, where we are intending to suppo
 
 ## Exception Dictionary
 
+### No `appCode` specified for no error
+
+It wouldn't be appropriate for this to be in the exception dictionary but as this is the only place the codes are listed, this observation goes here. Perhaps there is a comprehensive dictionary of codes used throughout the distributed system elsewhere but there is no code listed to fill in the `appCode` field when there is no error associated with an image or payload.
+
+We will be using the code 1300 for this purpose in iteration 1.
+
 ### HTTP status codes and image-related errors
 
 An HTTP status code is specified to accompany the image errors generated if a facial recognition service rejects an image. However, while there can be multiple different image-related errors in a `/train` response, there can be only one HTTP code in the response header. It is unclear if these HTTP codes are meant to be produced for training (where multiple image errors can be returned) or, if so, which HTTP code should be used.
