@@ -16,12 +16,14 @@ This is unlikely to be an issue for iteration 1, where we are intending to suppo
 Added on 5/4/16
 Status: Unresolved
 
-`VerifyError` (containing `appCode` and `message` fields) seems to be of the same type as the `appCode` and `message` in `ImageResult` and indeed we treat them as such. However, it shows up in `ImageResult` unwrapped (without enclosing braces). This difference presents additional overhead and difficulty when marshalling between JSON and its object representation. Consistent naming and formatting (preferably always in braces) is preferable in order to avoid the profusion of temporary objects, mixins, or custom serializers.
+`VerifyError` (containing `appCode` and `message` fields) seems to be of the same type as the `appCode` and `message` in `ImageResult` and indeed we treat them as such. However, it shows up in `ImageResult` unwrapped (without enclosing braces). This difference presents additional overhead and difficulty when marshalling between JSON and its object representation. Consistent naming and formatting (preferably always as an array) is preferable in order to avoid the profusion of temporary objects, mixins, or custom serializers.
 
-    "StatusCode": {
-        "code": 1234,
-        "message": "PRINTER_ON_FIRE"
-    }
+    "StatusCode": [
+        {
+            "code": 1234,
+            "message": "PRINTER_ON_FIRE"
+        }
+    ]
 
 Significance determined by its containing object.
 
