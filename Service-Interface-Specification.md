@@ -11,6 +11,20 @@ When using multiple facial recognition services, multiple and different image-re
 
 This is unlikely to be an issue for iteration 1, where we are intending to support just one facial recognition service, but for future iterations a solution will be needed. For the sake of timely resolution of these errors, it is our suggestion that it be properly supported to respond with multiple errors per image at a time. Rather than using multiple `ImageResult` fields for this purpose, it is our suggestion that each `ImageResult` field contain a variable-length array of `appCode`-`message` pairs. This will reduce data redundancy.
 
+### `VerifyError` type should be renamed, made consistent and used in `ImageResult`, elsewhere
+
+Added on 5/4/16
+Status: Unresolved
+
+`VerifyError` (containing `appCode` and `message` fields) seems to be of the same type as the `appCode` and `message` in `ImageResult` and indeed we treat them as such. However, it shows up in `ImageResult` unwrapped (without enclosing braces). This difference presents additional overhead and difficulty when marshalling between JSON and its object representation. Consistent naming and formatting (preferably always in braces) is preferable in order to avoid the profusion of temporary objects, mixins, or custom serializers.
+
+    "StatusCode": {
+        "code": 1234,
+        "message": "PRINTER_ON_FIRE"
+    }
+
+Significance determined by its containing object.
+
 ## Exception Dictionary
 
 ### No `appCode` specified for no error
