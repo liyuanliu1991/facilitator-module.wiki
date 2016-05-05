@@ -54,7 +54,7 @@ Our suggestion is to not use HTTP status codes for this purpose and to instead r
 Added on 5/2/16  
 Status: Unresolved
 
-The novel HTTP status code 452 is unnecessary. This eventuality is already covered by code 400 Bad Request.
+The novel HTTP status code 452 is unnecessary. This eventuality is already covered by code 400 Bad Request for the case of incorrect syntax or 422 Unprocessable Entity for the case of correct syntax but incorrect or unexpected content.
 
 ### Lack of general status code in response; too many different types of status code
 
