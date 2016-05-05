@@ -4,6 +4,9 @@
 
 ### `/train`: Lack of clarity in returning multiple image-related errors
 
+Added on 5/2/16  
+Status: Unresolved
+
 When using multiple facial recognition services, multiple and different image-related errors may be generated. Indeed, it is possible that some facial recognition services may themselves be able to generate multiple different errors at a time. These errors are meant to be communicated back to the Authentication Server in an array of `ImageResult` fields where one error code may accompany each `ImageResult`. In the event of multiple errors, it is unclear if multiple `ImageResult` fields may be generated for a single image or if just one for each image should be selected.
 
 This is unlikely to be an issue for iteration 1, where we are intending to support just one facial recognition service, but for future iterations a solution will be needed. For the sake of timely resolution of these errors, it is our suggestion that it be properly supported to respond with multiple errors per image at a time. Rather than using multiple `ImageResult` fields for this purpose, it is our suggestion that each `ImageResult` field contain a variable-length array of `appCode`-`message` pairs. This will reduce data redundancy.
@@ -12,11 +15,17 @@ This is unlikely to be an issue for iteration 1, where we are intending to suppo
 
 ### No `appCode` specified for no error
 
+Added on 5/4/16  
+Status: Unresolved
+
 It wouldn't be appropriate for this to be in the exception dictionary but as this is the only place the codes are listed, this observation goes here. Perhaps there is a comprehensive dictionary of codes used throughout the distributed system elsewhere but there is no code listed to fill in the `appCode` field when there is no error associated with an image or payload.
 
 We will be using the code 1300 for this purpose in iteration 1.
 
 ### HTTP status codes and image-related errors
+
+Added on 5/2/16  
+Status: Unresolved
 
 An HTTP status code is specified to accompany the image errors generated if a facial recognition service rejects an image. However, while there can be multiple different image-related errors in a `/train` response, there can be only one HTTP code in the response header. It is unclear if these HTTP codes are meant to be produced for training (where multiple image errors can be returned) or, if so, which HTTP code should be used.
 
@@ -26,9 +35,15 @@ Our suggestion is to not use HTTP status codes for this purpose and to instead r
 
 ### HTTP status code of 452 ("Bad Tag") for incorrectly formatted JSON
 
+Added on 5/2/16  
+Status: Unresolved
+
 The novel HTTP status code 452 is unnecessary. This eventuality is already covered by code 400 Bad Request.
 
 ### Lack of general status code in response; too many different types of status code
+
+Added on 5/2/16  
+Status: Unresolved
 
 For `/train`, there is no provision for a general status code in the response beyond the HTTP code in the header (that, as noted, isn't suitable for some application-specific purposes). There is one for `/verify` in the form of `VerifyError`, permitting responding with an array of error codes and corresponding English messages. There is also an `appCode` that accompanies `ImageResult`.
 
@@ -40,6 +55,9 @@ This will simplify the specification definition as well as processing and enumer
 
 ### Additional status codes (re: `appCode`, `VerifyError`) requested
 
+Added on 5/2/16  
+Status: Unresolved
+
 Status codes in addition to the existing ones may be valuable. We leave the code values to be decided by the various teams because we recognize that the Exception Dictionary for the Facilitator specification may not be complete and there may be other codes in use for other components in the system.
 
 **Conditions**
@@ -49,6 +67,9 @@ Status codes in addition to the existing ones may be valuable. We leave the code
 - A `/train` request was sent and was processed successfully but some facial recognition services were unavailable for training. (They may be available later.)
 
 ### Image-related error messages in responses
+
+Added on 5/2/16  
+Status: Unresolved
 
 This is of low importance.
 
