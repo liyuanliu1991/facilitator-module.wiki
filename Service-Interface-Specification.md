@@ -1,8 +1,113 @@
-# Errata and Suggested Revisions
+# Specification v. 1.0.1
 
-## Access Methods
+## API
 
-### `/train`: Lack of clarity in returning multiple image-related errors
+### `/register` resource
+
+This resource only supports a `POST` request. Its purpose is to take a set of images and train them as new users with one or more facial recognition services. The specification at this point in time does not support the idea of partial training. That is, training either succeeds completely or fails completely. A consequence of this is that effort may need to be made to reverse training if some services succeeded when others failed or if any service was only partially trained when the service supports partial training.
+
+#### Request
+
+##### Header
+
+`Content-Type:application/json`
+
+##### Body
+
+| Parameter Name | Parameter Type | Description | Exceptions |
+|----------------|----------------|-------------|------------|
+|`"pictures"`    | `picture` array | An array of base64-encoded images with associated unique ID. All images sent in any single request should correspond to the same person. | |
+
+##### Example
+
+        {
+            "pictures": [
+                {
+                    "base64": "base64representationofanimage",
+                    "pictureId": 1
+                },
+                {
+                    "base64": "anotherimage",
+                    "pictureId": 2
+                }
+            ]
+        }
+
+#### Response
+
+##### Header
+
+`Content-Type:application/json`
+
+##### Body
+
+| Parameter Name | Parameter Type | Description | Exceptions |
+|----------------|----------------|-------------|------------|
+|`"facilitatorIds"` | `facilitatorId` array | Returned only when training is successful. Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service trained. | |
+|`"errors"` | `pictureError` array | Returned only when training is unsuccessful. Each element includes the ID identifying the image, an error code, and a standard message. | |
+|`"success"` | boolean | True if training was successful (there were enough images and no images were rejected); false otherwise. | |
+
+##### Example
+
+            [
+                "facilitatorIds": [
+                    {
+                        "facType": "face++",
+                        "facId": "id of person for face++"
+                    },
+                    {
+                        "facType": "MCS",
+                        "facId": "id of person for MCS"
+                    }
+                ],
+                "errors": [],
+                "success": true
+            ]
+
+### `/login` resource
+
+This resource only supports a `POST` request. Its purpose is to take a single image of a person and a set of credentials associating that person with one or more facial recognition services and return a decision on whether or not the person in the provided image is a match for the person in the images originally trained against those credentials.
+
+#### Request
+
+##### Header
+
+`Content-Type:application/json`
+
+##### Body
+
+| Parameter Name | Parameter Type | Description | Exceptions |
+|----------------|----------------|-------------|------------|
+| `"picture"` | string | A base64-encoded image containing the face of a person. | |
+| `"facilitatorIds"` | `facilitatorId` array | Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service previously trained. | |
+
+##### Example
+
+        {
+            "picture": {
+                "base64": "an image in base64",
+                "pictureId": 3
+            },
+            "facilitatorIds": [
+                {
+                    "facType": "face++",
+                    "facId": "id of person for face++"
+                },
+                {
+                    "facType": "MCS",
+                    "facId": "id of person for MCS"
+                }
+            ]
+        }
+
+# Specification v. 0.9.4
+(based on the interface negotiated among all teams)
+
+## Errata and Suggested Revisions
+
+### Access Methods
+
+#### `/train`: Lack of clarity in returning multiple image-related errors
 
 Added on 5/2/16  
 Status: Unresolved
@@ -11,7 +116,7 @@ When using multiple facial recognition services, multiple and different image-re
 
 This is unlikely to be an issue for iteration 1, where we are intending to support just one facial recognition service, but for future iterations a solution will be needed. For the sake of timely resolution of these errors, it is our suggestion that it be properly supported to respond with multiple errors per image at a time. Rather than using multiple `ImageResult` fields for this purpose, it is our suggestion that each `ImageResult` field contain a variable-length array of `appCode`-`message` pairs. This will reduce data redundancy.
 
-### `VerifyError` type should be renamed, made consistent and used in `ImageResult`, elsewhere
+#### `VerifyError` type should be renamed, made consistent and used in `ImageResult`, elsewhere
 
 Added on 5/4/16
 Status: Unresolved
@@ -27,9 +132,9 @@ Status: Unresolved
 
 Significance determined by its containing object.
 
-## Exception Dictionary
+### Exception Dictionary
 
-### No `appCode` specified for no error
+#### No `appCode` specified for no error
 
 Added on 5/4/16  
 Status: Unresolved
@@ -38,7 +143,7 @@ It wouldn't be appropriate for this to be in the exception dictionary but as thi
 
 We will be using the code 1300 for this purpose in iteration 1.
 
-### HTTP status codes and image-related errors
+#### HTTP status codes and image-related errors
 
 Added on 5/2/16  
 Status: Unresolved
@@ -49,14 +154,14 @@ This may be an overly expansive use of HTTP status codes, which are nominally me
 
 Our suggestion is to not use HTTP status codes for this purpose and to instead rely exclusively on what is presently called "appCode" for conveying image-related errors.
 
-### HTTP status code of 452 ("Bad Tag") for incorrectly formatted JSON
+#### HTTP status code of 452 ("Bad Tag") for incorrectly formatted JSON
 
 Added on 5/2/16  
 Status: Unresolved
 
 The novel HTTP status code 452 is unnecessary. This eventuality is already covered by code 400 Bad Request for the case of incorrect syntax or 422 Unprocessable Entity for the case of correct syntax but incorrect or unexpected content.
 
-### Lack of general status code in response; too many different types of status code
+#### Lack of general status code in response; too many different types of status code
 
 Added on 5/2/16  
 Status: Unresolved
@@ -69,7 +174,7 @@ Further, we recommend that the different names for these status code fields (`ap
 
 This will simplify the specification definition as well as processing and enumeration in the implementations that use them.
 
-### Additional status codes (re: `appCode`, `VerifyError`) requested
+#### Additional status codes (re: `appCode`, `VerifyError`) requested
 
 Added on 5/2/16  
 Status: Unresolved
@@ -82,7 +187,7 @@ Status codes in addition to the existing ones may be valuable. We leave the code
 - A `/verify` request was sent and was processed successfully but the user is trained on some but not all facial recognition services. (They are now available for training.)
 - A `/train` request was sent and was processed successfully but some facial recognition services were unavailable for training. (They may be available later.)
 
-### Image-related error messages in responses
+#### Image-related error messages in responses
 
 Added on 5/2/16  
 Status: Unresolved
