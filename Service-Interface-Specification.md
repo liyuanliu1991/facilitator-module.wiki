@@ -108,6 +108,10 @@ This resource only supports a `POST` request. Its purpose is to take a single im
 
 For any services that take an ID and can't generate their own, a meaningful user ID from the Authentication Server is preferable to having to generate one by some other means.
 
+#### `/login` as a name makes little semantic sense for the function
+
+It's understandable to want to keep names consistent but logging people in is not a good description for what the Facilitator is doing. The previously-used (in v. 0.9.4 of the spec) `/verify` was preferable and apparently consistent with the names the underlying facial recognition services use for their public API handles that perform the same function.
+
 # Specification v. 0.9.4
 (based on the interface negotiated among all teams)
 
