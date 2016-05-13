@@ -100,6 +100,14 @@ This resource only supports a `POST` request. Its purpose is to take a single im
             ]
         }
 
+## Errata and Suggested Revisions
+
+### Access Methods
+
+#### `/register` request should preferably have a user ID
+
+For any services that take an ID and can't generate their own, a meaningful user ID from the Authentication Server is preferable to having to generate one by some other means.
+
 # Specification v. 0.9.4
 (based on the interface negotiated among all teams)
 
