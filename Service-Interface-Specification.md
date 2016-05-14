@@ -5,6 +5,7 @@
  2. [`/login` resource](#login-resource)
  3. Type definitions
     1. [`facilitatorId`](#facilitatorid)
+    2. [`picture`](#picture)
  4. Error coding
 1. [Errata and Suggested Revisions](#errata-and-suggested-revisions)
 
@@ -24,7 +25,7 @@ This resource only supports a `POST` request. Its purpose is to take a set of im
 
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
-|`"pictures"`    | `picture` array | An array of base64-encoded images with associated unique ID. All images sent in any single request should correspond to the same person. | |
+|`"pictures"`    | [`picture`](#picture) array | An array of base64-encoded images with associated unique ID. All images sent in any single request should correspond to the same person. | |
 
 ##### Example
 
@@ -86,7 +87,7 @@ This resource only supports a `POST` request. Its purpose is to take a single im
 
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
-| `"picture"` | string | A base64-encoded image containing the face of a person. | |
+| [`"picture"`](#picture) | string | A base64-encoded image containing the face of a person. | |
 | `"facilitatorIds"` | [`facilitatorId`](#facilitatorid) array | Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service previously trained. | |
 
 ##### Example
@@ -163,6 +164,28 @@ In this version of the specification, `facilitatorId` objects are always in an a
             "facId": "AHQ-7843"
         }
     ]
+
+#### `picture`
+
+##### Member fields
+
+| Field Name | Type | Description |
+|------------|------|-------------|
+| `"base64"` | string | An image file encoded in base64. |
+| `"pictureId"` | int | A unique ID associated with the image. (Generated and provided by the Authentication Server.) |
+
+##### Description
+
+Images must be sent from the Authentication Server to the Facilitator to perform training and verification with the facial recognition services. In this version of the specification, images are always sent as files in the body of the JSON request in base64 encoding. They are associated with a unique ID, generated and provided by the Authentication Server. This ID is used to track image-related errors. Specifically, when `error`s are sent back to the server because something was wrong with an image (it was too large, for example), those errors will be accompanied by the `pictureId` of the problematic image.
+
+##### Sample JSON
+
+Images are sent by the Authentication Server both as arrays and as individual objects.
+
+    "picture": {
+        "base64": "a base 64 encoding of an image file here",
+        "pictureId": 1234
+    }
 
 ## Errata and Suggested Revisions
 
