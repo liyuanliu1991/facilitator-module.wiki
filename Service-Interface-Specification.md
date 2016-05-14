@@ -1,10 +1,14 @@
 # Specification v. 1.0.1
 
-1. [API](#api)
+1. [API Definition](#api-definition)
  1. [`/register` resource](#register-resource)
  2. [`/login` resource](#login-resource)
+ 3. Type definitions
+    1. [`facilitatorId`](#facilitatorId)
+ 4. Error coding
+1. [Errata and Suggested Revisions](#errata-and-suggested-revisions)
 
-## API
+## API Definition
 
 ### `/register` resource
 
@@ -47,7 +51,7 @@ This resource only supports a `POST` request. Its purpose is to take a set of im
 
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
-|`"facilitatorIds"` | `facilitatorId` array | Returned only when training is successful. Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service trained. | |
+|`"facilitatorIds"` | [`facilitatorId`](#facilitator-id) array | Returned only when training is successful. Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service trained. | |
 |`"errors"` | `pictureError` array | Returned only when training is unsuccessful. Each element includes the ID identifying the image, an error code, and a standard message. | |
 |`"success"` | boolean | True if training was successful (there were enough images and no images were rejected); false otherwise. | |
 
@@ -83,7 +87,7 @@ This resource only supports a `POST` request. Its purpose is to take a single im
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
 | `"picture"` | string | A base64-encoded image containing the face of a person. | |
-| `"facilitatorIds"` | `facilitatorId` array | Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service previously trained. | |
+| `"facilitatorIds"` | [`facilitatorId`](#facilitatorId) array | Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service previously trained. | |
 
 ##### Example
 
@@ -129,6 +133,36 @@ This resource only supports a `POST` request. Its purpose is to take a single im
                     }
                 ]
             ]
+
+### Type definitions
+
+#### `facilitatorId`
+
+##### Member fields
+
+| Field Name | Type | Description |
+|------------|------|-------------|
+| `"facType"` | string | The name or ID of a facial recognition service. |
+| `"facId"` | string | A unique ID corresponding to an identity previously trained on the associated facial recognition service. |
+
+##### Description
+
+This type associates a facial recognition service with an ID number or string corresponding to an identity previously trained on that service. Training (see [`/register`](#register-resource)), when successful, returns one or more of these objects, one for each supported service. These are later sent back by the Authentication Server during verification (see [`/login`](#login-resource)) to be used to determine whether the accompanying picture in the request contains the face of the person previously trained to those services and IDs.
+
+##### JSON Sample
+
+In this version of the specification, `facilitatorId` objects are always in an array.
+
+    "facilitatorIds": [
+        {
+            "facType": "face++",
+            "facId": "4815162342"
+        },
+        {
+            "facType": "betaface",
+            "facId": "AHQ-7843"
+        }
+    ]
 
 ## Errata and Suggested Revisions
 
