@@ -1,7 +1,8 @@
 # Specification v. 1.0.1
 
-1. [API](#API)
+1. [API](#api)
  1. [`/register` resource](#register-resource)
+ 2. [`/login` resource](#login-resource)
 
 ## API
 
