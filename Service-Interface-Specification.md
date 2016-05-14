@@ -4,7 +4,7 @@
  1. [`/register` resource](#register-resource)
  2. [`/login` resource](#login-resource)
  3. Type definitions
-    1. [`facilitatorId`](#facilitatorId)
+    1. [`facilitatorId`](#facilitatorid)
  4. Error coding
 1. [Errata and Suggested Revisions](#errata-and-suggested-revisions)
 
@@ -51,7 +51,7 @@ This resource only supports a `POST` request. Its purpose is to take a set of im
 
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
-|`"facilitatorIds"` | [`facilitatorId`](#facilitator-id) array | Returned only when training is successful. Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service trained. | |
+|`"facilitatorIds"` | [`facilitatorId`](#facilitatorid) array | Returned only when training is successful. Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service trained. | |
 |`"errors"` | `pictureError` array | Returned only when training is unsuccessful. Each element includes the ID identifying the image, an error code, and a standard message. | |
 |`"success"` | boolean | True if training was successful (there were enough images and no images were rejected); false otherwise. | |
 
@@ -87,7 +87,7 @@ This resource only supports a `POST` request. Its purpose is to take a single im
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
 | `"picture"` | string | A base64-encoded image containing the face of a person. | |
-| `"facilitatorIds"` | [`facilitatorId`](#facilitatorId) array | Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service previously trained. | |
+| `"facilitatorIds"` | [`facilitatorId`](#facilitatorid) array | Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service previously trained. | |
 
 ##### Example
 
