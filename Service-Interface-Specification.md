@@ -100,6 +100,32 @@ This resource only supports a `POST` request. Its purpose is to take a single im
             ]
         }
 
+#### Response
+
+##### Header
+
+`Content-Type:application/json`
+
+##### Body
+
+| Parameter Name | Parameter Type | Description | Exceptions |
+|----------------|----------------|-------------|------------|
+| `"success"` | boolean | True if verification was successful and resulted in a match; false otherwise. | |
+| `"errors"` | `error` array | Each `error` element has an `errorCode`, `errorMessage`, and (if it's an image-related error) a `pictureId`. | |
+
+##### Example
+
+            [
+                "success": false,
+                "errors": [
+                    {
+                        "errorCode": 1,
+                        "errorMessage": "The image file is too large.",
+                        "pictureId": 5
+                    }
+                ]
+            ]
+
 ## Errata and Suggested Revisions
 
 ### Access Methods
