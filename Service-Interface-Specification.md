@@ -1,6 +1,7 @@
 # Specification v. 1.0.1
 
-[API](#API)
+1. [API](#API)
+ 1. [`/register` resource](#register-resource)
 
 ## API
 
