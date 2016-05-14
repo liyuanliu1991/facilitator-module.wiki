@@ -3,9 +3,10 @@
 1. [API Definition](#api-definition)
  1. [`/register` resource](#register-resource)
  2. [`/login` resource](#login-resource)
- 3. Type definitions
+ 3. [Type definitions](#type-definitions)
     1. [`facilitatorId`](#facilitatorid)
     2. [`picture`](#picture)
+    3. [`error` and `pictureError`](#error-and-pictureerror)
  4. Error coding
 1. [Errata and Suggested Revisions](#errata-and-suggested-revisions)
 
@@ -53,7 +54,7 @@ This resource only supports a `POST` request. Its purpose is to take a set of im
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
 |`"facilitatorIds"` | [`facilitatorId`](#facilitatorid) array | Returned only when training is successful. Contains one `facilitatorId` element with `facType` and `facId` for each facial recognition service trained. | |
-|`"errors"` | `pictureError` array | Returned only when training is unsuccessful. Each element includes the ID identifying the image, an error code, and a standard message. | |
+|`"errors"` | [`error`](#error-and-pictureerror) and [`pictureError`](#error-and-pictureerror) array | Returned only when training is unsuccessful. Each element includes the ID identifying the image, an error code, and a standard message. | |
 |`"success"` | boolean | True if training was successful (there were enough images and no images were rejected); false otherwise. | |
 
 ##### Example
@@ -120,7 +121,7 @@ This resource only supports a `POST` request. Its purpose is to take a single im
 | Parameter Name | Parameter Type | Description | Exceptions |
 |----------------|----------------|-------------|------------|
 | `"success"` | boolean | True if verification was successful and resulted in a match; false otherwise. | |
-| `"errors"` | `error` array | Each `error` element has an `errorCode`, `errorMessage`, and (if it's an image-related error) a `pictureId`. | |
+| `"errors"` | [`error`](#error-and-pictureerror) and [`pictureError`](#error-and-pictureerror) array | Each `error` element has an `errorCode`, `errorMessage`, and (if it's an image-related error) a `pictureId`. | |
 
 ##### Example
 
@@ -186,6 +187,34 @@ Images are sent by the Authentication Server both as arrays and as individual ob
         "base64": "a base 64 encoding of an image file here",
         "pictureId": 1234
     }
+
+#### `error` and `pictureError`
+
+**Note:** `error` and `pictureError` are considered as distinct types in the source specification document. However, because the error codes are guaranteed not to overlap and because both types are supplied mixed together in a single array called `error` wherever they are used, we treat them as one type. Where the `errorCode` corresponds to an image-related error, a valid `pictureId` will accompany it.
+
+##### Member fields
+
+| Field Name | Type | Description |
+|------------|------|-------------|
+| `"errorCode"` | int | An error code corresponding to some applicable error condition that was encountered. |
+| `"errorMessage"` | string | A standard message describing the error condition. |
+| `"pictureId"` | int | The ID of the problematic image that caused the error, if applicable. Should only be used when `errorCode` corresponds to an image-related error condition. |
+
+##### Description
+
+While HTTP status codes can convey basic information about the state of the exchange between the Facilitator and the Authentication Server, it is valuable to pass along more detailed information so that problems produced by the Client or the Authentication Server can be resolved.
+
+##### Sample JSON
+
+`error` and `pictureError` types are always sent in a mixed array called `errors`.
+
+    "errors": [
+        {
+            "errorCode": 5,
+            "errorMessage": "A JSON tag is missing or formatted incorrectly.",
+            "pictureId": null
+        }
+    ]
 
 ## Errata and Suggested Revisions
 
