@@ -1,5 +1,7 @@
 # Specification v. 1.0.1
 
+[[API|API]]
+
 ## API
 
 ### `/register` resource
