@@ -1,6 +1,6 @@
 # Introduction
 
-# Setting up the project in an IDE
+# Setting up and running the project in an IDE
 
 ## Eclipse
 
@@ -20,13 +20,13 @@ Wait while the project is imported. It may take a moment. The project will be op
 
 With the project open, select "Run Configurations..." from the Run drop-down menu.
 
-In the dialogue that appears, you can either double-click "Maven Build" from the left-hand menu or right-click it and select New. This would create a new, blank build configuration for Maven.
+In the dialogue that appears, you can either double-click "Maven Build" from the left-hand menu or right-click it and select New. This will create a new, blank build configuration for Maven.
 
 Fill in the Base Directory field with the root directory of the project (where the pom.xml file is located) by clicking "Browse Workspace...". Select the root "tater" directory and click OK.
 
 In the Goals field, type "tomcat7:run" without the quotes.
 
-Give the configuration a sensible name at the top, such as "tomcat7 run" and click Apply to save your changes. Then, test that the configuration works correctly by clicking Run.
+Give the configuration a sensible name at the top, such as "tomcat7 run" and click Apply to save your changes. Then, verify that the configuration works correctly by clicking Run.
 
 You may get an error, "No compiler is provided in this environment. Perhaps you are running on a JRE rather than a JDK?" If this happens, close the "Run Configurations" dialogue and select Preferences from the Window drop-down menu. Navigate to Java > Installed JREs in the left-hand pane and make sure a JDK is installed (you will need Java 8, aka 1.8). You may need to install it on your system before continuing. Once installed or if it is already installed, click "Search..." and locate it in your file system.
 
