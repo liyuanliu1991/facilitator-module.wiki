@@ -10,5 +10,4 @@
     1. [[Eclipse|Using the Tater Service#eclipse]]
     2. IntelliJ IDEA
  1. Deploying and running the service
-    1. From an IDE
-    2. From the command line
+    1. From the command line or terminal
