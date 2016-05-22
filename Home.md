@@ -5,8 +5,8 @@
 1. [[Software Requirements Specification|Software Requirements Specification]]
 2. [[Service Interface Specification|Service Interface Specification]]
 3. [[Module Architecture|Module Architecture]]
-4. Using the Tater Service
- 1. Setting up the project in an IDE
+4. [[Using the Tater Service|Using the Tater Service]]
+ 1. [[Setting up and running the project in an IDE|Setting up and running the project in an IDE]]
     1. Eclipse
     2. IntelliJ IDEA
  1. Deploying and running the service
