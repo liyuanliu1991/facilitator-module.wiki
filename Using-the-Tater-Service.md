@@ -32,7 +32,7 @@ You may get an error, "No compiler is provided in this environment. Perhaps you 
 
 When it appears in the list, ensure that it is selected as the default and click OK.
 
-Right-click on the project in Package Explorer and navigate to Maven > "Update Project...". Make sure tater is selected and click OK. Then, try executing the run configuration you created earlier again. It should execute successfully.
+Right-click on the project in Package Explorer and navigate to Maven > "Update Project...". Make sure tater is selected and click OK. Then, try executing the run configuration you created earlier again. It should execute successfully. On the first run, Maven will download for the first time the dependencies needed by the project. This may take a few moments.
 
 If the last line in the Console output is `INFO: Starting ProtocolHandler ["http-bio-7473"]`, this means the project is running locally on port 7473. Verify that the service is running by using a web browser to try the URL `localhost:7473/test/hello`. If everything went well, Tater will respond with, "Tater, the Facilitating Potato, is alive and says hello".
 
